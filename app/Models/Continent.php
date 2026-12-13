@@ -7,4 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Continent extends Model
 {
     //
+    protected $fillable = ['name','population','land_area','image_url','map_url'];
 }

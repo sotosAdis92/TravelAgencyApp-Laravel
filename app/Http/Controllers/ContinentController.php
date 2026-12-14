@@ -31,6 +31,9 @@ class ContinentController extends Controller
     public function store(Request $request)
     {
         //
+        $data = $request->validate([
+          'name' => 'required'|'min:4'
+        ]);
     }
 
     /**
@@ -57,6 +60,7 @@ class ContinentController extends Controller
     public function update(Request $request, Continent $continent)
     {
         //
+
     }
 
     /**

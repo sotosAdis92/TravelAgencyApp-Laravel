@@ -43,10 +43,10 @@ class ContinentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Continent $continent)
+    public function show(int $id)
     {
         //
-        return response()->json(new ContinentResource($continent),200);
+        return new ContinentResource(Continent::find($id));
     }
 
     /**

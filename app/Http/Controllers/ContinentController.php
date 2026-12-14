@@ -36,10 +36,10 @@ class ContinentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Continent $continent)
+    public function show(string $id)
     {
         //
-        $continent = Continent::find($continent);
+        $continent = Continent::find($id);
         return $continent;
     }
 

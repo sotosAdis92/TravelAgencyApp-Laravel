@@ -14,7 +14,7 @@ class ContinentController extends Controller
     {
         //
         $continents = Continent::all();
-        return $continents;
+        return response()->json([$continents],200)->setStatusCode(200);
     }
 
     /**
@@ -40,7 +40,9 @@ class ContinentController extends Controller
     {
         //
         $continent = Continent::find($id);
-        return $continent;
+        return response()->json([
+          $continent
+        ],200)->setStatusCode(200);
     }
 
     /**

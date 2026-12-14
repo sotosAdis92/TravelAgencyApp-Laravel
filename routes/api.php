@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContinentController;
+use App\Http\Controllers\CountryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -11,4 +12,10 @@ Route::get('/user', function (Request $request) {
 Route::prefix('v1')->group(function(){
   Route::get('/continents',[ContinentController::class,'index']);
   Route::get('/continents/{id}',[ContinentController::class,'show']);
+
+  Route::get('/countries',[CountryController::class,'index']);
+  Route::get('/countries/{id}',[CountryController::class,'show']);
+
+  Route::get('/trips',[TripController::class,'index']);
+  Route::get('/trips/{id}',[TripController::class,'show']);
 });

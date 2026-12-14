@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\CountryResource;
 use App\Models\Country;
 use Illuminate\Http\Request;
 
@@ -13,6 +14,7 @@ class CountryController extends Controller
     public function index()
     {
         //
+        return CountryResource::collection(Country::all());
     }
 
     /**
@@ -34,9 +36,10 @@ class CountryController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Country $country)
+    public function show(int $id)
     {
         //
+        return new CountryResource(Country::find($id));
     }
 
     /**

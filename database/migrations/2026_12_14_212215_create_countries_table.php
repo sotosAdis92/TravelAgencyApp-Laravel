@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('countries', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->integer('population');
+            $table->string('image_url');
+            $table->string('map_url');
             $table->timestamps();
         });
     }

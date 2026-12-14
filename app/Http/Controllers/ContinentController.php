@@ -31,16 +31,22 @@ class ContinentController extends Controller
     public function store(Request $request)
     {
         //
+        $data = $request->validate([
+          'name' => 'required|string|min:2',
+          'population' => 'required|integer|min:0',
+          'land_area' => 'required|integer|min:0',
+          ]);
+          $continent = Continent::create($data);
+          return response()->json(new ContinentResource($continent),201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Continent $continent)
     {
         //
-        $continent = Continent::findOrFail($id); //If a post does not exist it will return 404 error code
-        return response()->json($continent,200)->setStatusCode(200);
+        return response()->json(new ContinentResource($continent),200);
     }
 
     /**
@@ -57,7 +63,15 @@ class ContinentController extends Controller
     public function update(Request $request, Continent $continent)
     {
         //
-
+        $data = $request->validate(
+          [
+          'name' => 'required|string|min:2',
+          'population' => 'required|integer|min:0',
+          'land_area' => 'required|integer|min:0',
+          ]
+          );
+          $continent->update($data);
+          return new ContinentResource($continent);
     }
 
     /**
@@ -66,5 +80,7 @@ class ContinentController extends Controller
     public function destroy(Continent $continent)
     {
         //
+        $continent->delete();
+        return response()->noContent();
     }
 }

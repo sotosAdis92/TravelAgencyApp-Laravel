@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ContinentResource;
 use App\Models\Continent;
 use Illuminate\Http\Request;
 
@@ -13,8 +14,7 @@ class ContinentController extends Controller
     public function index()
     {
         //
-        $continents = Continent::all();
-        return response()->json([$continents],200)->setStatusCode(200);
+        return ContinentResource::collection(Continent::all());
     }
 
     /**
@@ -39,10 +39,8 @@ class ContinentController extends Controller
     public function show(string $id)
     {
         //
-        $continent = Continent::find($id);
-        return response()->json([
-          $continent
-        ],200)->setStatusCode(200);
+        $continent = Continent::findOrFail($id); //If a post does not exist it will return 404 error code
+        return response()->json($continent,200)->setStatusCode(200);
     }
 
     /**

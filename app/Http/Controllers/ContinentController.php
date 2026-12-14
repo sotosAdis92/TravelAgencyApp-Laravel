@@ -13,6 +13,8 @@ class ContinentController extends Controller
     public function index()
     {
         //
+        $continents = Continent::all();
+        return $continents;
     }
 
     /**
@@ -37,6 +39,8 @@ class ContinentController extends Controller
     public function show(Continent $continent)
     {
         //
+        $continent = Continent::find($continent);
+        return $continent;
     }
 
     /**

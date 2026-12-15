@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\CountryResource;
+use App\Models\Continent;
 use App\Models\Country;
 use Illuminate\Http\Request;
 
@@ -11,10 +12,12 @@ class CountryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
-        return new CountryResource(Country::all());
+        $continent_name = $request->query('continent');
+        $countries = Country::whereRelation('continent','name',$continent_name)->get();
+        return CountryResource::collection($countries);
     }
 
     /**

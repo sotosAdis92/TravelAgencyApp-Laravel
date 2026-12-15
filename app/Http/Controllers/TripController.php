@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\TripResource;
 use App\Models\Trip;
 use Illuminate\Http\Request;
 
@@ -10,9 +11,12 @@ class TripController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
         //
+        $country_name = $request->query('country');
+        $trips = Trip::whereRelation('country','name',$country_name);
+        return TripResource::collection($trips);
     }
 
     /**
@@ -34,9 +38,10 @@ class TripController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Trip $trip)
+    public function show(string $id)
     {
         //
+        return new TripResource(Trip::find($id));
     }
 
     /**

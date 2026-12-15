@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->integer('population');
+            $table->foreignId('continent_id')->constrained('continent')->cascadeOnDelete();
             $table->string('image_url');
             $table->string('map_url');
             $table->timestamps();

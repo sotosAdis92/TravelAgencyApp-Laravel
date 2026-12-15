@@ -11,12 +11,10 @@ class CountryController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index()
     {
         //
-        $continent = $request->input('continent');
-        $countries = Country::with($continent);
-        return new CountryResource($countries);
+        return new CountryResource(Country::all());
     }
 
     /**

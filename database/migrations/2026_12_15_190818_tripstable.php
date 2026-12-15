@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        //
+        Schema::create('trips', function (Blueprint $table) {
+            $table->id();
+            $table->string('title');
+            $table->integer('duration');
+            $table->string('category');
+            $table->integer('nights');
+            $table->string('physical_condition');
+            $table->integer('cost');
+            $table->string('description');
+            $table->string('map_image');
+            $table->string('picture');
+            $table->integer('capacity');
+            $table->boolean('visa_required');
+            $table->foreignId('country_id')->constrained('countries')->cascadeOnDelete();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        //
+    }
+};

@@ -13,6 +13,18 @@ return new class extends Migration
     {
         Schema::create('trips', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->integer('duration');
+            $table->string('category');
+            $table->integer('nights');
+            $table->string('physical_condition');
+            $table->integer('cost');
+            $table->string('description');
+            $table->string('map_image');
+            $table->string('picture');
+            $table->integer('capacity');
+            $table->boolean('visa_required');
+            $table->foreignId('country_id')->constrained('country')->cascadeOnDelete();
             $table->timestamps();
         });
     }

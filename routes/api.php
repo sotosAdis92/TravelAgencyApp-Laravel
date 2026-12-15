@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContinentController;
 use App\Http\Controllers\CountryController;
 use Illuminate\Http\Request;
@@ -18,4 +19,7 @@ Route::prefix('v1')->group(function(){
 
   Route::get('/trips',[TripController::class,'index']);
   Route::get('/trips/{id}',[TripController::class,'show']);
+
+  Route::post('/register',[AuthController::class,'register']);
+  Route::post('/login',[AuthController::class,'login']);
 });

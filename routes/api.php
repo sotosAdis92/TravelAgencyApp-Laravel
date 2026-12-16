@@ -21,6 +21,10 @@ Route::prefix('v1')->group(function(){
     Route::get('/trips',[TripController::class,'index']);
     Route::get('/trips/{id}',[TripController::class,'show']);
 
+    Route::post('/bookings',[BookingController::class,'index']);
+    Route::delete('/my-bookings/{id}',[BookingController::class,'destroy']);
+    Route::get('/bookings/my-bookings',[BookingController::class,'user_bookings']);
+
     Route::post('/logout',[AuthController::class,'logout']);
   });
 

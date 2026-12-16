@@ -24,6 +24,6 @@ Route::prefix('v1')->group(function(){
     Route::post('/logout',[AuthController::class,'logout']);
   });
 
-  Route::post('/register',[AuthController::class,'register'])->middleware('guest');
-  Route::post('/login',[AuthController::class,'login'])->middleware('guest');
+  Route::post('/register',[AuthController::class,'register'])->middleware(['guest','throttle:api']);
+  Route::post('/login',[AuthController::class,'login'])->middleware(['guest','throttle:api']);
 });

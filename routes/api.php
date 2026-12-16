@@ -11,7 +11,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::prefix('v1')->group(function(){
-  Route::middleware('auth')->group(function(){
+  Route::middleware(['auth:sanctum'])->group(function(){
     Route::get('/continents',[ContinentController::class,'index']);
     Route::get('/continents/{id}',[ContinentController::class,'show']);
 

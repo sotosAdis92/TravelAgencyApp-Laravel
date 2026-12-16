@@ -13,13 +13,13 @@ class AuthController extends Controller
     //
     public function register(Request $request){
       $validate = $request->validate([
-        'username' => 'required|string|max:255',
+        'name' => 'required|string|max:255',
         'email' => 'required|string|max:255',
         'password' => 'required|string|min:8|confirmed'
       ]);
 
       $user = User::create([
-        'username' => $validate['username'],
+        'name' => $validate['name'],
         'email' => $validate['email'],
         'password' => Hash::make($validate['password']),
       ]);
@@ -38,11 +38,22 @@ class AuthController extends Controller
     public function login(Request $request){
       $credentials = $request->validate([
         'email' => 'required|email',
-        'password' => 'required'
+        'password' => 'required|string'
       ]);
 
-      if(Auth::attempt($credentials, $request->boolean('remember'))){
-        $request->session()->regenerate();
+      $this->validate($request,$credentials);
+      if(Auth::attempt(['email' => $request->email,'password' => $request->password])){
+        $user = Auth::user();
+        return response()->json([
+          'status' => 200,
+          'token' => $user->createToken('sotos')->plainTextToken
+        ]);
+      }
+      else{
+        return response()->json([
+          'status' => 500,
+          'message' => 'Unauthorized'
+        ]);
       }
     }
 

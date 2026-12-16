@@ -11,15 +11,19 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::prefix('v1')->group(function(){
-  Route::get('/continents',[ContinentController::class,'index']);
-  Route::get('/continents/{id}',[ContinentController::class,'show']);
+  Route::middleware('auth')->group(function(){
+    Route::get('/continents',[ContinentController::class,'index']);
+    Route::get('/continents/{id}',[ContinentController::class,'show']);
 
-  Route::get('/countries',[CountryController::class,'index']);
-  Route::get('/countries/{id}',[CountryController::class,'show']);
+    Route::get('/countries',[CountryController::class,'index']);
+    Route::get('/countries/{id}',[CountryController::class,'show']);
 
-  Route::get('/trips',[TripController::class,'index']);
-  Route::get('/trips/{id}',[TripController::class,'show']);
+    Route::get('/trips',[TripController::class,'index']);
+    Route::get('/trips/{id}',[TripController::class,'show']);
 
-  Route::post('/register',[AuthController::class,'register']);
-  Route::post('/login',[AuthController::class,'login']);
+    Route::post('/logout',[AuthController::class,'logout']);
+  });
+
+  Route::post('/register',[AuthController::class,'register'])->middleware('guest');
+  Route::post('/login',[AuthController::class,'login'])->middleware('guest');
 });

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\cr;
 use Illuminate\Http\Request;
 
@@ -29,6 +30,17 @@ class BookingController extends Controller
     public function store(Request $request)
     {
         //
+        $data = $request->validate([
+          'trip_id' => 'required|integer',
+        ]);
+        $userId = (int) $request->user()->getAuthIdentifier();
+
+        Booking::create(['trip_id' => $data['trip_id'],'user_id' => $userId,'booked_at' => $request['booked_at']]);
+
+        return response()->json([
+          'message' => 'Booked a new trip',
+          'info' => ['trip_id' => $data['trip_id'],'user_id' => $userId,'booked_at' => $request['booked_at']],
+        ], 200);
     }
 
     /**

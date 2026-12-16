@@ -43,6 +43,10 @@ class BookingController extends Controller
         ], 200);
     }
 
+    public function user_bookings(Request $request){
+      
+    }
+
     /**
      * Display the specified resource.
      */
@@ -70,8 +74,11 @@ class BookingController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Booking $booking)
     {
         //
+        $this->authorize('update',$booking);
+        $booking->delete();
+        return response()->json([$booking],200);
     }
 }

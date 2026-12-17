@@ -33,7 +33,7 @@ class BookingController extends Controller
         $data = $request->validate([
           'trip_id' => 'required|integer',
         ]);
-        $userId = (int) $request->user()->getAuthIdentifier();
+        $userId = auth()->user()->id;
 
         Booking::create(['trip_id' => $data['trip_id'],'user_id' => $userId,'booked_at' => $request['booked_at']]);
 

@@ -44,7 +44,11 @@ class BookingController extends Controller
     }
 
     public function user_bookings(Request $request){
-      
+      $bookings = [];
+      if(auth()->check()){
+        $bookings = auth()->user()->bookings()->latest()->get();
+      }
+      return response()->json([$bookings],200);
     }
 
     /**
@@ -77,8 +81,9 @@ class BookingController extends Controller
     public function destroy(Booking $booking)
     {
         //
-        $this->authorize('update',$booking);
+        if(auth()->user()->id !== $booking['user_id']){
+          return response()->json(['error' => 'you are not allowed to edit this resource']);
+        }
         $booking->delete();
-        return response()->json([$booking],200);
     }
 }

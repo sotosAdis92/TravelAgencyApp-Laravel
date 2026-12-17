@@ -12,7 +12,7 @@ class Country extends Model
     protected $fillable = ['name','population','image_url','map_url'];
 
     public function continent(): BelongsTo {
-      return $this->belongsTo(Continent::class);
+      return $this->belongsTo(Continent::class,'continent_id');
     }
 
     public function trips(): HasMany{

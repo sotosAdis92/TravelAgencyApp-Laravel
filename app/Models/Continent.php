@@ -12,6 +12,6 @@ class Continent extends Model
     protected $fillable = ['name','population','land_area','image_url','map_url'];
 
     public function countries(): HasMany{
-      return $this->hasMany(Country::class,'continent_id');
+      return $this->hasMany(Country::class,'country_id');
     }
 }

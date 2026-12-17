@@ -24,8 +24,8 @@ class Trip extends Model
       'visa_required'
       ];
 
-      public function Country(): BelongsTo {
-        return $this->belongsTo(Country::class);
+      public function country(): BelongsTo {
+        return $this->belongsTo(Country::class,'country_id');
       }
 
       public function bookings(): HasMany{

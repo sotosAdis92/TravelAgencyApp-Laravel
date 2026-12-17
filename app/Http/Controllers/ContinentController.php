@@ -31,13 +31,6 @@ class ContinentController extends Controller
     public function store(Request $request)
     {
         //
-        $data = $request->validate([
-          'name' => 'required|string|min:2',
-          'population' => 'required|integer|min:0',
-          'land_area' => 'required|integer|min:0',
-          ]);
-          $continent = Continent::create($data);
-          return response()->json(new ContinentResource($continent),201);
     }
 
     /**
@@ -63,15 +56,6 @@ class ContinentController extends Controller
     public function update(Request $request, Continent $continent)
     {
         //
-        $data = $request->validate(
-          [
-          'name' => 'required|string|min:2',
-          'population' => 'required|integer|min:0',
-          'land_area' => 'required|integer|min:0',
-          ]
-          );
-          $continent->update($data);
-          return new ContinentResource($continent);
     }
 
     /**
@@ -80,7 +64,5 @@ class ContinentController extends Controller
     public function destroy(Continent $continent)
     {
         //
-        $continent->delete();
-        return response()->noContent();
     }
 }

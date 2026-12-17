@@ -31,4 +31,16 @@ class Trip extends Model
       public function bookings(): HasMany{
         return $this->hasMany(Booking::class,'trip_id');
       }
+
+      public function tripPicture(): HasMany{
+        return $this->hasMany(TripPicture::class,'trip_id');
+      }
+
+      public function itinerary(): HasMany{
+        return $this->hasMany(Itinerary::class,'trip_id');
+      }
+
+      public function departure(): HasMany{
+        return $this->hasMany(Departure::class,'trip_id');
+      }
 }

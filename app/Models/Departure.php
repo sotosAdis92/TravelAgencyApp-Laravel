@@ -7,5 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Departure extends Model
 {
     //
-    protected $fillable = ['trip_id','date','airport','time','room_type',];
+    protected $fillable = ['trip_id','date','airport','time','room_type'];
+
+    public function trip(): BelongsTo{
+        return $this->BelongsTo(Trip::class,'trip_id');
+    }
 }

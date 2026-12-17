@@ -7,4 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Itinerary extends Model
 {
     //
+    protected $fillable = ['trip_id','day_number','location','description','picture'];
 }

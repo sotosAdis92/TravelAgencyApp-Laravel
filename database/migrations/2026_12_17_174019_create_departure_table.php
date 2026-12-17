@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('departure', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('trip_id')->cascadeOnDelete();
+            $table->date('date');
+            $table->string('airport');
+            $table->time('time');
+            $table->string('room_type');
             $table->timestamps();
         });
     }

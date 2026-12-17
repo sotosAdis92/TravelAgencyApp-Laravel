@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('trip_picture', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('trip_id')->cascadeOnDelete();
+            $table->string('url');
             $table->timestamps();
         });
     }

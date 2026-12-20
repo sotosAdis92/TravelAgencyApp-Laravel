@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('trip_id')->references('id')->cascadeOnUpdate();
             $table->foreignId('user_id')->references('id')->cascadeOnUpdate();
-            $table->timestamp('booked_at');
+            $table->timestamp('booked_at')->useCurrent();
             $table->timestamps();
         });
     }

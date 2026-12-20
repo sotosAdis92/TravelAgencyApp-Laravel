@@ -15,7 +15,7 @@ class TripController extends Controller
     {
         //
         $country_name = $request->query('country');
-        $trips = Trip::whereRelation('country','name',$country_name);
+        $trips = Trip::whereRelation('country','name',$country_name)->get();
         return TripResource::collection($trips);
     }
 

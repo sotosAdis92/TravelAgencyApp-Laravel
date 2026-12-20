@@ -41,8 +41,7 @@ class AuthController extends Controller
         'password' => 'required|string'
       ]);
 
-      $this->validate($request,$credentials);
-      if(Auth::attempt(['email' => $request->email,'password' => $request->password])){
+      if(Auth::attempt($credentials)){
         $user = Auth::user();
         return response()->json([
           'status' => 200,

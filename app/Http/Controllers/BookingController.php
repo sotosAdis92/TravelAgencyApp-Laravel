@@ -34,11 +34,11 @@ class BookingController extends Controller
         ]);
         $userId = auth()->user()->id;
 
-        Booking::create(['trip_id' => $data['trip_id'],'user_id' => $userId,'booked_at' => $request['booked_at']]);
+        Booking::create(['trip_id' => $data['trip_id'],'user_id' => $userId]);
 
         return response()->json([
           'message' => 'Booked a new trip',
-          'info' => ['trip_id' => $data['trip_id'],'user_id' => $userId,'booked_at' => $request['booked_at']],
+          'info' => ['trip_id' => $data['trip_id'],'user_id' => $userId],
         ], 200);
     }
 

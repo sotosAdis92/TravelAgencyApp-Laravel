@@ -22,19 +22,19 @@ class TripController extends Controller
         $duration_min = $request->query('duration_min');
         $duration_max = $request->query('duration_max');
         $trips = DB::table('trips')->join('countries','countries.id','=','trips.country_id')
-        ->where(function($query,$country_name){
-          $query->where('countries.name','=',null)->orWhere('countries.name','like',$country_name);
-        })->where(function($query,$cost_max){
+        ->where(function($query) use ($country_name){
+          $query->where('countries.name','like',"%{$country_name}%");
+        })->where(function($query) use ($cost_max){
           $query->where('trips.cost','=',null)->orWhere('trips.cost','<=',$cost_max);
-        })->where(function($query,$cost_min){
+        })->where(function($query) use ($cost_min){
           $query->where('trips.cost','=',null)->orWhere('trips.cost','>=',$cost_min);
-        })->where(function($query,$duration_min){
+        })->where(function($query) use ($duration_min){
           $query->where('trips.duration','=',null)->orWhere('trips.duration','<=',$duration_min);
-        })->where(function($query,$duration_max){
+        })->where(function($query) use ($duration_max){
           $query->where('trips.duration','=',null)->orWhere('trips.duration','>=',$duration_max);
-        })->where(function($query,$category){
+        })->where(function($query) use ($category){
           $query->where('trips.category','=',null)->orWhere('trips.category','=',$category);
-        })->get();
+        })->paginate(10);
         return TripResource::collection($trips);
     }
 

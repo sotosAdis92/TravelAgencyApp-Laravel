@@ -23,17 +23,29 @@ class TripController extends Controller
         $duration_max = $request->query('duration_max');
         $trips = DB::table('trips')->join('countries','countries.id','=','trips.country_id')
         ->where(function($query) use ($country_name){
-          $query->where('countries.name','like',"%{$country_name}%");
+          if($country_name!==null && $country_name!==''){
+            $query->where('countries.name','like',"%{$country_name}%");
+          }
         })->where(function($query) use ($cost_max){
-          $query->where('trips.cost','=',null)->orWhere('trips.cost','<=',$cost_max);
+          if($cost_max!==null && $cost_max!==''){
+            $query->whereNull('trips.cost')->orWhere('trips.cost','<=',$cost_max);
+          }
         })->where(function($query) use ($cost_min){
-          $query->where('trips.cost','=',null)->orWhere('trips.cost','>=',$cost_min);
+          if($cost_min!==null && $cost_min!==''){
+            $query->whereNull('trips.cost')->orWhere('trips.cost','>=',$cost_min);
+          }
         })->where(function($query) use ($duration_min){
-          $query->where('trips.duration','=',null)->orWhere('trips.duration','<=',$duration_min);
+          if($duration_min!==null && $duration_min!==''){
+            $query->whereNull('trips.duration')->orWhere('trips.duration','<=',$duration_min);
+          }
         })->where(function($query) use ($duration_max){
-          $query->where('trips.duration','=',null)->orWhere('trips.duration','>=',$duration_max);
+          if($duration_max!==null && $duration_max!==''){
+            $query->whereNull('trips.duration')->orWhere('trips.duration','>=',$duration_max);
+          }
         })->where(function($query) use ($category){
-          $query->where('trips.category','=',null)->orWhere('trips.category','=',$category);
+          if($category!==null && $category!==''){
+            $query->whereNull('trips.category')->orWhere('trips.category','=',$category);
+          }
         })->paginate(10);
         return TripResource::collection($trips);
     }

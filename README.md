@@ -47,7 +47,7 @@ php artisan serve
 |GET    |/api/v1/trips/{id}  |Get trip with id| - |{""}
 
 ### Robust Security with Laravel Sanctum
-Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports secure credential handling, role-based access control, and protection against common vulnerabilities such as CSRF and session fixation — ensuring only authorized users can access protected resources.
+Built on **Spring Security**, the API enforces authentication and authorization at every layer. It supports secure credential handling, role-based access control, and protection against common vulnerabilities such as CSRF and authorization token fixation — ensuring only authorized users can access protected resources.
 
 ### Rate Limiting/Anti-Spam Mechanism
 A configurable **rate limiter** protects the API from abuse and traffic spikes by controlling how many requests a client can make within a given time window. This safeguards service availability, prevents denial-of-service attempts, and ensures fair resource usage across all consumers.
@@ -70,4 +70,4 @@ Example of such a response is the following
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+

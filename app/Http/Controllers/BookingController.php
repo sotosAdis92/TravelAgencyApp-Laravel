@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Trip;
 use Illuminate\Http\Request;
 
 class BookingController extends Controller
@@ -33,6 +34,12 @@ class BookingController extends Controller
           'trip_id' => 'required|integer',
         ]);
         $userId = auth()->user()->id;
+        $trip = Trip::find($request['trip_id']);
+        if($trip['capacity'] < 0){
+          return response()->json([
+            'message' => 'Cannot book this specific trip as it has no capacity',
+          ]);
+        }
 
         Booking::create(['trip_id' => $data['trip_id'],'user_id' => $userId]);
 

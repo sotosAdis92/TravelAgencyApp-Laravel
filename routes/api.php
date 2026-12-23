@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContinentController;
 use App\Http\Controllers\CountryController;
+use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\TripController;
 use App\Http\Controllers\BookingController;
 use Illuminate\Http\Request;
@@ -26,6 +27,10 @@ Route::prefix('v1')->group(function(){
     Route::post('/bookings',[BookingController::class,'store']);
     Route::delete('/bookings/my-bookings',[BookingController::class,'destroy']);
     Route::get('/bookings/my-bookings',[BookingController::class,'user_bookings']);
+
+    Route::post('/favorites',[FavoriteController::class,'store']);
+    Route::delete('favorites/my-favorites/{id}',[FavoriteController::class,'destroy']);
+    Route::get('favorites/my-favorites',[FavoriteController::class,'user_favorites']);
 
     Route::post('/logout',[AuthController::class,'logout']);
   });
